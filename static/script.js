@@ -1,60 +1,130 @@
-(function () {
-  var root = document.documentElement;
+document.addEventListener('DOMContentLoaded', function () {
 
-  /* ---------- Mobile navigation ---------- */
+  /* ---------- Mobile nav toggle ---------- */
   var navToggle = document.getElementById('nav-toggle');
   var navLinks = document.getElementById('nav-links');
 
-  function setNav(open) {
-    navLinks.classList.toggle('open', open);
-    root.classList.toggle('nav-open', open);
-    navToggle.setAttribute('aria-expanded', String(open));
-    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  function closeNav() {
+    navToggle.classList.remove('open');
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('nav-open');
   }
 
-  navToggle.addEventListener('click', function () {
-    setNav(navToggle.getAttribute('aria-expanded') !== 'true');
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
-      setNav(false);
-      navToggle.focus();
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', function () {
+      var isOpen = navToggle.classList.toggle('open');
+      navLinks.classList.toggle('open');
+      document.documentElement.classList.toggle('nav-open', isOpen);
+      navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) { closeNav(); navToggle.focus(); }
+    });
+    window.matchMedia('(max-width: 60rem)').addEventListener('change', closeNav);
+
+    var navLinkEls = navLinks.querySelectorAll('a');
+    for (var i = 0; i < navLinkEls.length; i++) {
+      navLinkEls[i].addEventListener('click', closeNav);
     }
-  });
-  // Leaving the small layout, or returning via back/forward cache, must not keep the page locked.
-  window.matchMedia('(max-width: 68rem)').addEventListener('change', function () { setNav(false); });
-  window.addEventListener('pagehide', function () { setNav(false); });
-
-  /* ---------- Theme ---------- */
-  var themeToggle = document.getElementById('theme-toggle');
-  var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-
-  function isDark() {
-    var chosen = root.getAttribute('data-theme');
-    return chosen ? chosen === 'dark' : systemDark.matches;
   }
-  function syncTheme() { themeToggle.setAttribute('aria-pressed', String(isDark())); }
 
-  themeToggle.addEventListener('click', function () {
-    var next = isDark() ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme-preference', next); } catch (e) {}
-    syncTheme();
-  });
-  systemDark.addEventListener('change', syncTheme);
-  syncTheme();
+  /* ---------- Active nav link highlighting ---------- */
+  if (navLinks) {
+    var currentPath = window.location.pathname;
+    var links = navLinks.querySelectorAll('a[data-path]');
+    for (var j = 0; j < links.length; j++) {
+      var linkPath = links[j].getAttribute('data-path');
+      var isMatch = linkPath === '/' ? currentPath === '/' : currentPath === linkPath;
+      if (isMatch) {
+        links[j].classList.add('active');
+      }
+    }
+  }
 
-  /* ---------- Contact form: opens a pre-filled email ---------- */
-  var form = document.getElementById('contact-form');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = form.elements['name'].value.trim();
-      var email = form.elements['email'].value.trim();
-      var message = form.elements['message'].value.trim();
-      window.location.href = 'mailto:dhaneshmaloo09@gmail.com' +
-        '?subject=' + encodeURIComponent('Portfolio contact from ' + name) +
-        '&body=' + encodeURIComponent(message + '\n\n' + name + ' (' + email + ')');
+  /* ---------- Light that follows the pointer across cards ---------- */
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.skill-card, .project-card').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var box = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - box.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - box.top) + 'px');
+      });
     });
   }
-})();
+
+  /* ---------- Header turns solid once the page scrolls ---------- */
+  var header = document.querySelector('.site-header');
+  function syncHeader() { header.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', syncHeader, { passive: true });
+  syncHeader();
+
+  /* ---------- Theme toggle ---------- */
+  var themeToggle = document.getElementById('theme-toggle');
+  var THEME_KEY = 'theme-preference';
+
+  function isDarkActive() {
+    return document.documentElement.getAttribute('data-theme') !== 'light';
+  }
+
+  function syncThemeUI() {
+    var dark = isDarkActive();
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+  }
+
+  syncThemeUI();
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var next = isDarkActive() ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      syncThemeUI();
+    });
+  }
+
+  /* ---------- Scroll-reveal ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+
+    revealEls.forEach(function (el) {
+      revealObserver.observe(el);
+    });
+  } else {
+    revealEls.forEach(function (el) {
+      el.classList.add('is-visible');
+    });
+  }
+
+  /* ---------- Contact form ---------- */
+  var contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = contactForm.elements['name'].value.trim();
+      var email = contactForm.elements['email'].value.trim();
+      var message = contactForm.elements['message'].value.trim();
+
+      var subject = 'Portfolio contact from ' + (name || 'website visitor');
+      var body = message + '\n\n— ' + (name || 'Anonymous') + (email ? ' (' + email + ')' : '');
+      var mailto = 'mailto:dhaneshmaloo09@gmail.com' +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+
+      window.location.href = mailto;
+    });
+  }
+
+});

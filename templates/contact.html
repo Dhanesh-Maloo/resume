@@ -1,48 +1,39 @@
 {% extends 'base.html' %}
 {% block title %}Contact | Dhanesh Maloo{% endblock %}
-{% block description %}Get in touch with Dhanesh Maloo by email, LinkedIn or GitHub.{% endblock %}
+{% block og_title %}Contact | Dhanesh Maloo{% endblock %}
+{% block twitter_title %}Contact | Dhanesh Maloo{% endblock %}
+{% block og_description %}Get in touch with Dhanesh Maloo — email, GitHub, or LinkedIn.{% endblock %}
+{% block twitter_description %}Get in touch with Dhanesh Maloo — email, GitHub, or LinkedIn.{% endblock %}
 {% block content %}
-<div class="wrap page-head">
-    <h1>Let's work together</h1>
-    <p class="lede">Automation, secure architecture, or a messy manual process that should just work. Tell me what you're dealing with.</p>
-</div>
+<div class="section reveal">
+    <div class="section-header">
+        <span class="eyebrow">Contact</span>
+        <h1>Let's Work Together</h1>
+    </div>
 
-<div class="wrap contact">
-    <dl>
-        <div>
-            <dt>Email</dt>
-            <dd><a class="link" href="mailto:dhaneshmaloo09@gmail.com">dhaneshmaloo09@gmail.com</a></dd>
-        </div>
-        <div>
-            <dt>LinkedIn</dt>
-            <dd><a class="link" href="https://www.linkedin.com/in/dhanesh-maloo-27228124b/" target="_blank" rel="noopener">dhanesh-maloo</a></dd>
-        </div>
-        <div>
-            <dt>GitHub</dt>
-            <dd><a class="link" href="https://github.com/Dhanesh-Maloo" target="_blank" rel="noopener">Dhanesh-Maloo</a></dd>
-        </div>
-        <div>
-            <dt>Based in</dt>
-            <dd>Ahmedabad, Gujarat</dd>
-        </div>
-    </dl>
+    <div class="card contact-card">
+        <form id="contact-form" method="post" action="#">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name">
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email">
+            </div>
+            <div class="form-group">
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="4"></textarea>
+            </div>
+            <button type="submit" class="button">Send Message</button>
+            <p class="form-hint">Opens your email client with this pre-filled.</p>
+        </form>
 
-    <form id="contact-form" method="post" action="mailto:dhaneshmaloo09@gmail.com" enctype="text/plain">
-        <div class="field">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" autocomplete="name" required>
+        <div class="contact-links">
+            <a href="mailto:dhaneshmaloo09@gmail.com">Email</a>
+            <a href="https://github.com/Dhanesh-Maloo" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/dhanesh-maloo-27228124b/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
-        <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" autocomplete="email" required>
-        </div>
-        <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="6" required></textarea>
-        </div>
-        <button type="submit" class="button">Open email draft</button>
-        <p class="dim">This opens your email app with the message filled in, ready to send.</p>
-    </form>
+    </div>
 </div>
 {% endblock %}
-{% block closing %}{% endblock %}
