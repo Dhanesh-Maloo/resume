@@ -1,163 +1,60 @@
-document.addEventListener('DOMContentLoaded', function () {
+(function () {
+  var root = document.documentElement;
 
-  /* ---------- Mobile nav toggle ---------- */
+  /* ---------- Mobile navigation ---------- */
   var navToggle = document.getElementById('nav-toggle');
   var navLinks = document.getElementById('nav-links');
 
-  function closeNav() {
-    navToggle.classList.remove('open');
-    navLinks.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', 'false');
+  function setNav(open) {
+    navLinks.classList.toggle('open', open);
+    root.classList.toggle('nav-open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   }
 
-  if (navToggle && navLinks) {
-    navToggle.addEventListener('click', function () {
-      var isOpen = navToggle.classList.toggle('open');
-      navLinks.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    });
-
-    var navLinkEls = navLinks.querySelectorAll('a');
-    for (var i = 0; i < navLinkEls.length; i++) {
-      navLinkEls[i].addEventListener('click', closeNav);
+  navToggle.addEventListener('click', function () {
+    setNav(navToggle.getAttribute('aria-expanded') !== 'true');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+      setNav(false);
+      navToggle.focus();
     }
-  }
+  });
+  // Leaving the small layout, or returning via back/forward cache, must not keep the page locked.
+  window.matchMedia('(max-width: 68rem)').addEventListener('change', function () { setNav(false); });
+  window.addEventListener('pagehide', function () { setNav(false); });
 
-  /* ---------- Active nav link highlighting ---------- */
-  if (navLinks) {
-    var currentPath = window.location.pathname;
-    var links = navLinks.querySelectorAll('a[data-path]');
-    for (var j = 0; j < links.length; j++) {
-      var linkPath = links[j].getAttribute('data-path');
-      var isMatch = linkPath === '/' ? currentPath === '/' : currentPath === linkPath;
-      if (isMatch) {
-        links[j].classList.add('active');
-      }
-    }
-  }
-
-  /* ---------- Subtle tilt-on-hover for small tiles ---------- */
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var canHover = window.matchMedia('(hover: hover)').matches;
-
-  if (!reduceMotion && canHover) {
-    // Scoped to small, self-contained tiles only — large blocks like
-    // .card (timeline, contact form, pull-quote) felt gimmicky tilting.
-    var tiltEls = document.querySelectorAll('.skill-card, .project-card, .stat-card');
-    var maxTilt = 4; // degrees — kept subtle rather than showy
-
-    tiltEls.forEach(function (el) {
-      el.addEventListener('mousemove', function (e) {
-        var rect = this.getBoundingClientRect();
-        var x = e.clientX - rect.left;
-        var y = e.clientY - rect.top;
-        // map cursor position (0..1) to a -maxTilt..maxTilt rotation
-        var px = x / rect.width;
-        var py = y / rect.height;
-        var rotateY = (px - 0.5) * 2 * maxTilt;
-        var rotateX = (0.5 - py) * 2 * maxTilt;
-
-        this.style.transition = '';
-        this.style.transform =
-          'perspective(800px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) translateZ(4px)';
-      });
-
-      el.addEventListener('mouseleave', function () {
-        this.style.transition = 'transform 0.4s ease';
-        this.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateZ(0)';
-      });
-    });
-  }
-
-  /* ---------- Theme toggle ---------- */
+  /* ---------- Theme ---------- */
   var themeToggle = document.getElementById('theme-toggle');
-  var themeIcon = themeToggle ? themeToggle.querySelector('.theme-icon') : null;
-  var THEME_KEY = 'theme-preference';
-  var prefersDarkMq = window.matchMedia('(prefers-color-scheme: dark)');
+  var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
-  function isDarkActive() {
-    var attr = document.documentElement.getAttribute('data-theme');
-    if (attr === 'dark') return true;
-    if (attr === 'light') return false;
-    return prefersDarkMq.matches;
+  function isDark() {
+    var chosen = root.getAttribute('data-theme');
+    return chosen ? chosen === 'dark' : systemDark.matches;
   }
+  function syncTheme() { themeToggle.setAttribute('aria-pressed', String(isDark())); }
 
-  function syncThemeUI() {
-    var dark = isDarkActive();
-    if (themeIcon) {
-      themeIcon.textContent = dark ? '☀️' : '🌙';
-    }
-    if (themeToggle) {
-      themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
-    }
-  }
+  themeToggle.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme-preference', next); } catch (e) {}
+    syncTheme();
+  });
+  systemDark.addEventListener('change', syncTheme);
+  syncTheme();
 
-  syncThemeUI();
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', function () {
-      var next = isDarkActive() ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-      syncThemeUI();
-    });
-  }
-
-  /* ---------- Scroll-reveal ---------- */
-  var revealEls = document.querySelectorAll('.reveal');
-
-  if ('IntersectionObserver' in window) {
-    var revealObserver = new IntersectionObserver(function (entries, observer) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-
-    revealEls.forEach(function (el) {
-      revealObserver.observe(el);
-    });
-  } else {
-    revealEls.forEach(function (el) {
-      el.classList.add('is-visible');
-    });
-  }
-
-  /* ---------- Contact form ---------- */
-  var contactForm = document.getElementById('contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', function (e) {
+  /* ---------- Contact form: opens a pre-filled email ---------- */
+  var form = document.getElementById('contact-form');
+  if (form) {
+    form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = contactForm.elements['name'].value.trim();
-      var email = contactForm.elements['email'].value.trim();
-      var message = contactForm.elements['message'].value.trim();
-
-      var subject = 'Portfolio contact from ' + (name || 'website visitor');
-      var body = message + '\n\n— ' + (name || 'Anonymous') + (email ? ' (' + email + ')' : '');
-      var mailto = 'mailto:dhaneshmaloo09@gmail.com' +
-        '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(body);
-
-      window.location.href = mailto;
+      var name = form.elements['name'].value.trim();
+      var email = form.elements['email'].value.trim();
+      var message = form.elements['message'].value.trim();
+      window.location.href = 'mailto:dhaneshmaloo09@gmail.com' +
+        '?subject=' + encodeURIComponent('Portfolio contact from ' + name) +
+        '&body=' + encodeURIComponent(message + '\n\n' + name + ' (' + email + ')');
     });
   }
-
-  /* ---------- Hero terminal typing effect ---------- */
-  var typingEl = document.querySelector('.typing-text');
-  if (typingEl) {
-    var text = typingEl.getAttribute('data-text') || '';
-    typingEl.textContent = '';
-    var charIndex = 0;
-
-    setTimeout(function typeChar() {
-      if (charIndex < text.length) {
-        typingEl.textContent += text.charAt(charIndex);
-        charIndex++;
-        setTimeout(typeChar, 45);
-      }
-    }, 400);
-  }
-
-});
+})();

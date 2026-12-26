@@ -1,257 +1,200 @@
 {% extends 'base.html' %}
-{% block title %}Experience & Projects | Dhanesh Maloo{% endblock %}
-{% block og_title %}Experience & Projects | Dhanesh Maloo{% endblock %}
-{% block twitter_title %}Experience & Projects | Dhanesh Maloo{% endblock %}
-{% block og_description %}Internships, full-stack builds, security labs, certifications, and achievements.{% endblock %}
-{% block twitter_description %}Internships, full-stack builds, security labs, certifications, and achievements.{% endblock %}
+{% block title %}Experience &amp; Projects | Dhanesh Maloo{% endblock %}
+{% block description %}Internships, full-stack builds, security labs, certifications and achievements.{% endblock %}
 {% block content %}
-<div class="section section-header reveal">
-    <span class="eyebrow">Career</span>
-    <h2>Experience & Projects</h2>
-    <p>Internships, full-stack builds, security labs, and continued study.</p>
+<div class="wrap page-head">
+    <h1>Experience</h1>
+    <p class="lede">Internships, full-stack builds, security labs and continued study.</p>
 </div>
 
-<div class="section reveal">
-    <h3 class="cat-title">Internships</h3>
-    <div class="card">
-        <div class="timeline">
-            <div class="timeline-item">
-                <h4>Web Developer / Zoho Solutions Engineer &mdash; iValue Systech Pvt. Ltd.</h4>
-                <span>February 2026 &ndash; Present &middot; Ahmedabad, Gujarat &middot; On-site</span>
-                <p>Delivering custom Zoho Creator applications (Warehouse Management, ShiftSync HRMS, Attendance, Asset Management, FMS Engineer App, Courier Zone Automation, Stationery Management, Payroll) and architecting IValue WMS, a multi-tenant IT-asset lifecycle platform (React, NestJS, PostgreSQL) with an append-only billing ledger and SLA engine. Also run client requirement analysis, gap analysis, and demos across CRM, Campaigns, Payroll, People, and Backstage, alongside AI-assisted tooling with Zoho Agent AI, Claude API, and Claude Code.</p>
+<section class="wrap section">
+    <div class="rows">
+        <article class="row">
+            <div>
+                <h3>Web Developer / Zoho Solutions Engineer</h3>
+                <p class="meta">IValue Systech Pvt. Ltd.</p>
+                <p class="meta">February 2026 - Present, Ahmedabad, Gujarat, On-site</p>
             </div>
-            <div class="timeline-item">
-                <h4>Penetration Tester &mdash; Deltaware Solutions</h4>
-                <span>June 2025 &ndash; July 2025 &middot; Remote</span>
-                <p>Hands-on penetration testing and vulnerability assessment work on client-facing systems.</p>
+            <p>Delivering custom Zoho Creator applications (Warehouse Management, ShiftSync HRMS, Attendance, Asset Management, FMS Engineer App, Courier Zone Automation, Stationery Management, Payroll) and architecting IValue WMS, a multi-tenant IT-asset lifecycle platform (React, NestJS, PostgreSQL) with an append-only billing ledger and SLA engine. Also run client requirement analysis, gap analysis, and demos across CRM, Campaigns, Payroll, People, and Backstage, alongside AI-assisted tooling with Zoho Agent AI, Claude API, and Claude Code.</p>
+        </article>
+        <article class="row">
+            <div>
+                <h3>Penetration Tester</h3>
+                <p class="meta">Deltaware Solutions</p>
+                <p class="meta">June 2025 - July 2025, Remote</p>
             </div>
-            <div class="timeline-item">
-                <h4>Software Development Intern (IoT &amp; Django) &mdash; InfoLabz</h4>
-                <span>November 2022 &ndash; March 2023 &middot; Ahmedabad, Gujarat &middot; On-site</span>
-                <p>Web application and back-end development, building the software-engineering foundation behind my later full-stack projects.</p>
+            <p>Hands-on penetration testing and vulnerability assessment work on client-facing systems.</p>
+        </article>
+        <article class="row">
+            <div>
+                <h3>Software Development Intern (IoT &amp; Django)</h3>
+                <p class="meta">InfoLabz</p>
+                <p class="meta">November 2022 - March 2023, Ahmedabad, Gujarat, On-site</p>
             </div>
-            <div class="timeline-item">
-                <h4>Ethical Hacker &mdash; Waytoweb Solutions</h4>
-                <span>March 2022 &ndash; April 2022 &middot; Ahmedabad, Gujarat &middot; On-site</span>
-                <p>Early hands-on exposure to ethical hacking practices, source intelligence, and web application security testing.</p>
+            <p>Web application and back-end development, building the software-engineering foundation behind my later full-stack projects.</p>
+        </article>
+        <article class="row">
+            <div>
+                <h3>Ethical Hacker</h3>
+                <p class="meta">Waytoweb Solutions</p>
+                <p class="meta">March 2022 - April 2022, Ahmedabad, Gujarat, On-site</p>
             </div>
-        </div>
+            <p>Early hands-on exposure to ethical hacking practices, source intelligence, and web application security testing.</p>
+        </article>
     </div>
-</div>
+</section>
 
-<div class="section reveal">
-    <h3 class="cat-title">Software Projects</h3>
-    <div class="project-grid">
-        <div class="project-card featured">
-            <span class="featured-badge">Flagship</span>
-            <h3>Warehouse Management System</h3>
-            <span class="project-meta">Full-Stack &middot; Built at iValue Systech</span>
+<section class="wrap section">
+    <div class="section-head"><h2>Software projects</h2></div>
+    <div class="rows">
+        <article class="row">
+            <div>
+                <h3>Warehouse Management System</h3>
+                <p class="meta">Full-Stack, Built at IValue Systech</p>
+                <p class="meta">React, NestJS, PostgreSQL, TypeScript</p>
+                <p class="actions links">
+                    <a class="link" href="https://warehouse-mangement-system-web.vercel.app/login" target="_blank" rel="noopener">Open app (sign-in required)</a>
+                    <a class="link" href="https://github.com/dhanesh-maloo/warehouse-mangement-system-" target="_blank" rel="noopener">View code</a>
+                </p>
+            </div>
             <ul>
                 <li>Built a multi-tenant warehouse operations platform covering inbound receiving, inspections, deployment, retrieval, repair/resale, and disposal workflows for IT assets.</li>
                 <li>Enforced tenant isolation with an async-context middleware and role-based route guards on top of JWT auth, with versioned rate cards and a business-hours-aware SLA engine.</li>
-                <li>Designed an append-only billing ledger &mdash; corrections post as new rows, direct edits blocked at the database level &mdash; turning every operational action into priced, timestamped billing data, plus per-device ITAD wipe certification.</li>
+                <li>Designed an append-only billing ledger - corrections post as new rows, direct edits blocked at the database level - turning every operational action into priced, timestamped billing data, plus per-device ITAD wipe certification.</li>
             </ul>
-            <div class="tag-row">
-                <span class="tag">React</span>
-                <span class="tag">NestJS</span>
-                <span class="tag">PostgreSQL</span>
-                <span class="tag">TypeScript</span>
+        </article>
+        <article class="row">
+            <div>
+                <h3>IT Asset Management Platform</h3>
+                <p class="meta">Full-Stack, Built at IValue Systech</p>
+                <p class="meta">FastAPI, MongoDB, React</p>
+                <p class="actions links">
+                    <a class="link" href="https://github.com/dhanesh-maloo/asset-management" target="_blank" rel="noopener">View code</a>
+                </p>
             </div>
-            <div class="project-links">
-                <a href="https://warehouse-mangement-system-web.vercel.app/login" target="_blank" rel="noopener">Live Demo</a>
-                <a href="https://github.com/dhanesh-maloo/warehouse-mangement-system-" target="_blank" rel="noopener">GitHub</a>
-            </div>
-        </div>
-        <div class="project-card featured">
-            <span class="featured-badge">Flagship</span>
-            <h3>IT Asset Management Platform</h3>
-            <span class="project-meta">Full-Stack &middot; Built at iValue Systech</span>
             <ul>
                 <li>Built a multi-tenant asset-tracking platform with 5 role tiers, isolating each tenant's data across 140+ API routes.</li>
-                <li>Implemented the full asset lifecycle &mdash; bulk import, QR-code labels, transfers, reservations &mdash; plus a helpdesk ticketing system with approval workflows.</li>
+                <li>Implemented the full asset lifecycle - bulk import, QR-code labels, transfers, reservations - plus a helpdesk ticketing system with approval workflows.</li>
                 <li>Added a background scheduler that notifies tenant admins over Slack about warranty/maintenance deadlines, with a pytest suite covering auth, assets, and billing.</li>
             </ul>
-            <div class="tag-row">
-                <span class="tag">FastAPI</span>
-                <span class="tag">MongoDB</span>
-                <span class="tag">React</span>
+        </article>
+        <article class="row">
+            <div>
+                <h3>Vulnerability Assessment Platform</h3>
+                <p class="meta">Self-Hosted, VAPT, AI Copilot</p>
+                <p class="meta">PHP, Python, MySQL, Claude API</p>
+                <p class="actions links">
+                    <a class="link" href="https://github.com/Dhanesh-Maloo/vulnerability-assement" target="_blank" rel="noopener">View code</a>
+                </p>
             </div>
-            <div class="project-links">
-                <a href="https://asset-management-git-main-ivalueindia.vercel.app/login" target="_blank" rel="noopener">Live Demo</a>
-                <a href="https://github.com/dhanesh-maloo/asset-management" target="_blank" rel="noopener">GitHub</a>
-            </div>
-        </div>
-        <div class="project-card">
-            <h3>Vulnerability Assessment Platform</h3>
-            <span class="project-meta">Self-Hosted &middot; VAPT &middot; AI Copilot</span>
             <ul>
                 <li>Built a self-hosted VA platform combining Python-based web and network scanning (nmap, OWASP ZAP) with CVSS/EPSS/CISA-KEV risk scoring, findings triage, and OWASP Top 10 / PCI-DSS / ISO 27001 compliance mapping.</li>
                 <li>Added an AI security copilot and attack-chain synthesis powered by the Claude API, answering questions over real scan history via tool calls.</li>
                 <li>Hardened the app with a nonce-based CSP, CSRF protection, bcrypt hashing, and SSRF-safe scan-target validation; shipped a one-command Docker Compose deployment.</li>
             </ul>
-            <div class="tag-row">
-                <span class="tag">PHP</span>
-                <span class="tag">Python</span>
-                <span class="tag">MySQL</span>
-                <span class="tag">Claude API</span>
+        </article>
+        <article class="row">
+            <div>
+                <h3>ShiftSync</h3>
+                <p class="meta">Full-Stack, Built at IValue Systech</p>
+                <p class="meta">React, Supabase, Cloudflare Pages</p>
             </div>
-            <div class="project-links">
-                <a href="https://github.com/Dhanesh-Maloo/vulnerability-assement" target="_blank" rel="noopener">GitHub</a>
-            </div>
-        </div>
-        <div class="project-card">
-            <h3>ShiftSync</h3>
-            <span class="project-meta">Full-Stack &middot; Built at iValue Systech</span>
             <ul>
                 <li>Built a standalone attendance and shift-rostering app for staff working dynamic, multiple shifts, as a zero-license-cost alternative to Zoho People.</li>
                 <li>Implemented geofenced check-in/check-out, leave management, and payroll export from a single roster view.</li>
             </ul>
-            <div class="tag-row">
-                <span class="tag">React</span>
-                <span class="tag">Supabase</span>
-                <span class="tag">Cloudflare Pages</span>
+        </article>
+        <article class="row">
+            <div>
+                <h3>PitaJi Finance Manager</h3>
+                <p class="meta">Full-Stack, Personal Finance</p>
+                <p class="meta">FastAPI, MongoDB, React</p>
+                <p class="actions links">
+                    <a class="link" href="https://github.com/dhanesh-maloo/pitaji-finance" target="_blank" rel="noopener">View code</a>
+                </p>
             </div>
-        </div>
-        <div class="project-card">
-            <h3>PitaJi Finance Manager</h3>
-            <span class="project-meta">Full-Stack &middot; Personal Finance</span>
             <ul>
-                <li>Built a unified dashboard to track Indian financial holdings &mdash; FDs, RDs, PPF, mutual funds, stocks, gold, insurance, and loans &mdash; with net-worth history and maturity alerts.</li>
+                <li>Built a unified dashboard to track Indian financial holdings - FDs, RDs, PPF, mutual funds, stocks, gold, insurance, and loans - with net-worth history and maturity alerts.</li>
                 <li>Developed an Indian income-tax (ITR) helper and capital-gains calculator as dedicated backend modules.</li>
                 <li>Added OCR-based FD receipt scanning to auto-fill deposit forms from a photo, plus PDF/Excel report exports and a rule-based finance chatbot.</li>
             </ul>
-            <div class="tag-row">
-                <span class="tag">FastAPI</span>
-                <span class="tag">MongoDB</span>
-                <span class="tag">React</span>
+        </article>
+        <article class="row">
+            <div>
+                <h3>LinkGuard</h3>
+                <p class="meta">Flask, Phishing Detection</p>
+                <p class="meta">Python, Flask, SQLAlchemy</p>
+                <p class="actions links">
+                    <a class="link" href="https://github.com/dhanesh-maloo/link-guard" target="_blank" rel="noopener">View code</a>
+                </p>
             </div>
-            <div class="project-links">
-                <a href="https://github.com/dhanesh-maloo/pitaji-finance" target="_blank" rel="noopener">GitHub</a>
-            </div>
-        </div>
-        <div class="project-card">
-            <h3>LinkGuard</h3>
-            <span class="project-meta">Flask &middot; Phishing Detection</span>
             <ul>
                 <li>Built a phishing-detection scanner that analyzes URLs for brand impersonation, shortener abuse, IP-literal hosts, and missing HTTPS.</li>
-                <li>Wrote an email-analysis module that parses raw headers/content to flag sender-domain mismatches, urgency language, and risky attachments, producing a 0&ndash;100 risk score.</li>
+                <li>Wrote an email-analysis module that parses raw headers/content to flag sender-domain mismatches, urgency language, and risky attachments, producing a 0-100 risk score.</li>
                 <li>Implemented account signup/login with hashed passwords on a Flask backend.</li>
             </ul>
-            <div class="tag-row">
-                <span class="tag">Python</span>
-                <span class="tag">Flask</span>
-                <span class="tag">SQLAlchemy</span>
+        </article>
+        <article class="row">
+            <div>
+                <h3>Maninagar 3D</h3>
+                <p class="meta">React Three Fiber, 3D / WebGL</p>
+                <p class="meta">React, Three.js, Vite</p>
+                <p class="actions links">
+                    <a class="link" href="https://dhanesh-maloo.github.io/maninagar-3d/" target="_blank" rel="noopener">Open live demo</a>
+                    <a class="link" href="https://github.com/Dhanesh-Maloo/maninagar-3d" target="_blank" rel="noopener">View code</a>
+                </p>
             </div>
-            <div class="project-links">
-                <a href="https://github.com/dhanesh-maloo/link-guard" target="_blank" rel="noopener">GitHub</a>
-            </div>
-        </div>
-        <div class="project-card">
-            <h3>Maninagar 3D</h3>
-            <span class="project-meta">React Three Fiber &middot; 3D / WebGL</span>
             <ul>
                 <li>Built a 3D walkthrough of a stylized Maninagar, Ahmedabad crossroads with first-person movement and pointer-lock controls.</li>
                 <li>Made four interactive banks (IndusInd, Bank of Baroda, SBI, HDFC) enterable to open savings accounts, deposit/withdraw, and open Fixed Deposits with real slab interest rates and compound-interest maturity calculations.</li>
             </ul>
-            <div class="tag-row">
-                <span class="tag">React</span>
-                <span class="tag">Three.js</span>
-                <span class="tag">Vite</span>
-            </div>
-            <div class="project-links">
-                <a href="https://dhanesh-maloo.github.io/maninagar-3d/" target="_blank" rel="noopener">Live Demo</a>
-                <a href="https://github.com/Dhanesh-Maloo/maninagar-3d" target="_blank" rel="noopener">GitHub</a>
-            </div>
-        </div>
+        </article>
     </div>
-</div>
+</section>
 
-<div class="section reveal">
-    <h3 class="cat-title">Academic Projects & Labs</h3>
-    <div class="project-grid">
-        <div class="project-card">
-            <h3>IoT Security System</h3>
-            <span class="project-meta">BTech &middot; Arduino &middot; IoT</span>
+<section class="wrap section">
+    <div class="section-head"><h2>Academic projects and labs</h2></div>
+    <div class="rows">
+        <article class="row">
+            <div>
+                <h3>IoT Security System</h3>
+                <p class="meta">BTech, Arduino, IoT</p>
+            </div>
             <ul>
                 <li>Built an intrusion alert system using IoT sensors and Arduino, triggering alarms via buzzer and email.</li>
             </ul>
-        </div>
-        <div class="project-card">
-            <h3>Safety and Security for Home and Industries</h3>
-            <span class="project-meta">Diploma &middot; Arduino &middot; IoT</span>
+        </article>
+        <article class="row">
+            <div>
+                <h3>Safety and Security for Home and Industries</h3>
+                <p class="meta">Diploma, Arduino, IoT</p>
+            </div>
             <ul>
                 <li>Developed an IoT-based security system using Arduino and sensors to detect intrusions and natural hazards like gas leaks and fire.</li>
                 <li>Implemented real-time alerts via buzzer and email for rapid response in home and industrial environments.</li>
             </ul>
-        </div>
+        </article>
     </div>
-</div>
+</section>
 
-<div class="section reveal">
-    <h3 class="cat-title">Achievements</h3>
-    <div class="cert-list">
-        <div class="cert-item">
-            <span class="cert-badge">🔬</span>
-            <div>
-                <div class="cert-name">CSRF Vulnerability Research (DVWA)</div>
-                <div class="cert-org">Co-authored with Dr. Tejas Bhatt &mdash; analyzing attack execution, defense mechanisms, and mitigation strategies &mdash; 2025</div>
-            </div>
-        </div>
-        <div class="cert-item">
-            <span class="cert-badge">🏆</span>
-            <div>
-                <div class="cert-name">2nd Place &mdash; IoT-Based Hackathon</div>
-                <div class="cert-org">Competition</div>
-            </div>
-        </div>
-        <div class="cert-item">
-            <span class="cert-badge">🚩</span>
-            <div>
-                <div class="cert-name">Cybersecurity Club &amp; CTF Competitions</div>
-                <div class="cert-org">WWCTF 2025 &middot; GLS University Cybersecurity Club &middot; DEF CON Ahmedabad meetups</div>
-            </div>
-        </div>
-        <div class="cert-item">
-            <span class="cert-badge">📈</span>
-            <div>
-                <div class="cert-name">Defined iValue Systech's Zoho-Consulting USP</div>
-                <div class="cert-org">Identified new client-acquisition channels as part of business-development work</div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="section reveal">
-    <h3 class="cat-title">Certifications</h3>
-    <div class="cert-list">
-        <div class="cert-item">
-            <span class="cert-badge">🎓</span>
-            <div>
-                <div class="cert-name">Cybersecurity Analyst Job Simulation</div>
-                <div class="cert-org">Forage</div>
-            </div>
-        </div>
-        <div class="cert-item">
-            <span class="cert-badge">📜</span>
-            <div>
-                <div class="cert-name">Ethical Hacker Course</div>
-                <div class="cert-org">Cisco</div>
-            </div>
-        </div>
-        <div class="cert-item">
-            <span class="cert-badge">🛡️</span>
-            <div>
-                <div class="cert-name">Foundations of Cybersecurity</div>
-                <div class="cert-org">Google</div>
-            </div>
-        </div>
-        <div class="cert-item">
-            <span class="cert-badge">🔎</span>
-            <div>
-                <div class="cert-name">Digital Forensics Masterclass</div>
-                <div class="cert-org">Udemy</div>
-            </div>
-        </div>
-    </div>
+<div class="wrap section two-lists">
+    <section>
+        <h2>Achievements</h2>
+        <ul>
+            <li><strong>CSRF Vulnerability Research (DVWA)</strong><span class="dim">Co-authored with Dr. Tejas Bhatt, 2025. Attack execution, defense mechanisms and mitigation strategies.</span></li>
+            <li><strong>2nd Place - IoT-Based Hackathon</strong><span class="dim">Competition</span></li>
+            <li><strong>Cybersecurity Club &amp; CTF Competitions</strong><span class="dim">WWCTF 2025, GLS University Cybersecurity Club, DEF CON Ahmedabad meetups</span></li>
+            <li><strong>Defined IValue Systech's Zoho-Consulting USP</strong><span class="dim">Identified new client-acquisition channels as part of business-development work</span></li>
+        </ul>
+    </section>
+    <section>
+        <h2>Certifications</h2>
+        <ul>
+            <li><strong>Cybersecurity Analyst Job Simulation</strong><span class="dim">Forage</span></li>
+            <li><strong>Ethical Hacker Course</strong><span class="dim">Cisco</span></li>
+            <li><strong>Foundations of Cybersecurity</strong><span class="dim">Google</span></li>
+            <li><strong>Digital Forensics Masterclass</strong><span class="dim">Udemy</span></li>
+        </ul>
+    </section>
 </div>
 {% endblock %}
