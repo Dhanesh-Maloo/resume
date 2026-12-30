@@ -54,6 +54,30 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  /* ---------- Intro paragraph fills in word by word as you scroll ---------- */
+  var intro = document.querySelector('.hero-sub');
+  if (intro && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var words = intro.textContent.trim().split(/\s+/);
+    intro.textContent = '';
+    var spans = words.map(function (word, i) {
+      var span = document.createElement('span');
+      span.className = 'w';
+      span.textContent = word;
+      intro.appendChild(span);
+      if (i < words.length - 1) intro.appendChild(document.createTextNode(' '));
+      return span;
+    });
+    var fill = function () {
+      var box = intro.getBoundingClientRect();
+      var progress = (window.innerHeight * 0.88 - box.top) / (box.height + window.innerHeight * 0.3);
+      var lit = Math.max(0, Math.min(1, progress)) * words.length;
+      spans.forEach(function (span, i) { span.style.opacity = i < lit ? 1 : 0.2; });
+    };
+    window.addEventListener('scroll', fill, { passive: true });
+    window.addEventListener('resize', fill);
+    fill();
+  }
+
   /* ---------- Header turns solid once the page scrolls ---------- */
   var header = document.querySelector('.site-header');
   function syncHeader() { header.classList.toggle('scrolled', window.scrollY > 40); }
@@ -65,7 +89,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var THEME_KEY = 'theme-preference';
 
   function isDarkActive() {
-    return document.documentElement.getAttribute('data-theme') !== 'light';
+    return document.documentElement.getAttribute('data-theme') === 'dark';
   }
 
   function syncThemeUI() {

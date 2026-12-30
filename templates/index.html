@@ -28,22 +28,29 @@
 {% block content %}
 {% from '_icons.html' import icon %}
 <div class="hero">
-    <canvas id="hero-light" class="hero-light" aria-hidden="true"></canvas>
-    <div class="hero-stage">
-    <div class="hero-copy">
-    <p class="eyebrow">// AI BUILDER &middot; ZOHO DEVELOPER &middot; CYBERSECURITY GRAD</p>
-    <h1 class="hero-title">
-        <span class="line">Wired to build,</span> <span class="line">trained to <span class="cut" data-word="break,">break,</span></span> <span class="line">obsessed with</span> <span class="line">automation</span>
-    </h1>
-    <p class="hero-desc">Zoho Development &middot; AI Automation &middot; VAPT</p>
-    <div class="hero-actions">
-        <a href="/static/Dhanesh_Cybersecurity_Resume.pdf" class="button" download>View Resume</a>
-        <a href="https://www.linkedin.com/in/dhanesh-maloo-27228124b/" target="_blank" rel="noopener" class="button">LinkedIn</a>
-        <a href="https://github.com/Dhanesh-Maloo" target="_blank" rel="noopener" class="button outline">GitHub</a>
+    <div class="tile tile-title">
+        <p class="eyebrow">// AI BUILDER &middot; ZOHO DEVELOPER &middot; CYBERSECURITY GRAD</p>
+        <h1 class="hero-title">Wired to build, <em>trained to break,</em> obsessed with automation</h1>
     </div>
-    <a href="#what-i-do" class="scroll-cue">Learn more &darr;</a>
+    <div class="tile tile-photo">
+        <img src="{{ url_for('static', filename='img/portrait-cutout.webp') }}" srcset="{{ url_for('static', filename='img/portrait-cutout-520.webp') }} 520w, {{ url_for('static', filename='img/portrait-cutout.webp') }} 860w" sizes="(max-width: 60rem) 80vw, 32vw" width="860" height="1092" fetchpriority="high" alt="Dhanesh Maloo">
     </div>
-    <img class="hero-portrait" src="{{ url_for('static', filename='img/portrait-cutout.webp') }}" srcset="{{ url_for('static', filename='img/portrait-cutout-520.webp') }} 520w, {{ url_for('static', filename='img/portrait-cutout.webp') }} 860w" sizes="(max-width: 60rem) 80vw, 46vw" width="860" height="1092" fetchpriority="high" alt="Dhanesh Maloo">
+    <div class="tile tile-links">
+        <p class="hero-desc">Zoho Development &middot; AI Automation &middot; VAPT</p>
+        <div>
+            <div class="hero-actions">
+                <a href="/static/Dhanesh_Cybersecurity_Resume.pdf" class="button" download>View Resume</a>
+                <a href="https://www.linkedin.com/in/dhanesh-maloo-27228124b/" target="_blank" rel="noopener" class="button outline">LinkedIn</a>
+                <a href="https://github.com/Dhanesh-Maloo" target="_blank" rel="noopener" class="button outline">GitHub</a>
+            </div>
+            <a href="#what-i-do" class="scroll-cue">Learn more &darr;</a>
+        </div>
+    </div>
+    <div class="tile tile-term">
+        <p class="terminal-line">
+            $ whoami<br>
+            &gt; dhanesh_maloo &mdash; builder / breaker<span class="cursor"></span>
+        </p>
     </div>
 </div>
 
@@ -69,10 +76,6 @@
         Hi, I'm Dhanesh Maloo. I'm currently a Web Developer at iValue Systech Pvt. Ltd., building internal tools across the Zoho ecosystem (Creator, CRM, Books, Flow, Backstage, MCP) and AI stacks like Claude API and Claude Code to eliminate repetitive manual work.
         Alongside that, I've interned as a Penetration Tester at Deltaware Solutions, a Software Development Intern at InfoLabz, and an Ethical Hacker at Waytoweb &mdash; and I'm a BTech Computer Science (Cyber Security) student at GLS University, Ahmedabad, graduating in 2026.
         I don't wait for permission to build: I spot the bottleneck, prototype the fix, and ship it.
-    </p>
-    <p class="terminal-line">
-        $ whoami<br>
-        &gt; dhanesh_maloo &mdash; builder / breaker<span class="cursor"></span>
     </p>
 </div>
 
@@ -200,7 +203,4 @@
         <a href="/static/Dhanesh_Cybersecurity_Resume.pdf" class="button outline" download>Download Resume</a>
     </div>
 </div>
-{% endblock %}
-{% block scripts %}
-<script src="{{ url_for('static', filename='hero.js') }}" defer></script>
 {% endblock %}
